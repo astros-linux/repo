@@ -10,12 +10,3 @@ for pkgbuild in packages/*/PKGBUILD; do
   fi
   (cd "$dir" && sudo -u builder -H makepkg -s --noconfirm)
 done
-
-for pkg in packages/*/*.pkg.tar.zst; do
-  [[ $pkg == *-debug-* ]] && continue
-  curl -X PUT \
-    https://code.astros-linux.org/api/packages/AstrOS/arch/repo \
-    --user "astros-packages:$FORGEJO_TOKEN" \
-    --header "Content-Type: application/octet-stream" \
-    --data-binary "@$pkg"
-done

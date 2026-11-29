@@ -6,14 +6,30 @@ when:
     branch: main
 
 steps:
-  - name: build & publish
+  - name: build
     image: docker.io/library/archlinux
-    environment:
-      FORGEJO_TOKEN:
-        from_secret: forgejo_package_token
     commands:
       - pacman -Syu --noconfirm --needed base-devel sudo git
       - useradd -m builder
       - "echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder"
       - chown -R builder .
-      - bash .woodpecker/publish.sh
+      - bash .woodpecker/build.sh
+
+  - name: publish
+    image: docker.io/library/archlinux
+    environment:
+      FORGEJO_TOKEN:
+        from_secret: forgejo_package_token
+    commands:
+      - |
+        set -e
+        shopt -s nullglob
+
+        for pkg in packages/*/*.pkg.tar.zst; do
+          [[ $pkg == *-debug-* ]] && continue
+          curl -X PUT \
+            https://code.astros-linux.org/api/packages/AstrOS/arch/repo \
+            --user "astros-packages:$FORGEJO_TOKEN" \
+            --header "Content-Type: application/octet-stream" \
+            --data-binary "@$pkg"
+        done
