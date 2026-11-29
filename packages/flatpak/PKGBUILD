@@ -8,7 +8,7 @@ pkgname=(
   flatpak-docs
 )
 pkgver=1.18.6
-pkgrel=1.1
+pkgrel=1.2
 epoch=1
 pkgdesc="Linux application sandboxing and distribution framework (formerly xdg-app)"
 url="https://flatpak.org"
@@ -71,7 +71,7 @@ b2sums=('762b96dbeb7e760e8a3485f185ce31d514bca007217a548a9467cb563432a09de091413
         'c094461a28dab284c1d32cf470f38118a6cbce27acce633b81945fb859daef9bdec1261490f344221b5cacf4437f53934cb51173f7ad2f1d2e05001139e75c54'
         '1c45caa65e2a1598f219977d5a81dcb8ea5d458880c43c40ba452b0c77cbbf41b36fa6911741f22c807d318e04e39e4fcc1455ed8d68faaba10162dae2570abc'
         'c9f987f583659d817b3e33dc2bc8f7806649676c87a85945bf7489e979d19815f8fffadcbbf83b0072b16dfbbaedc3b5a2ba62d8efb61a9cc068820450097419'
-        '727c42f0177e605ad8fd9de0f328aa3391731962c70032df3849718a8d735ed44f78155478f9b468983152d27435609274d0afe5d5c9126ebc7f9e8720db5961')
+        'da893bf4dbd1e554079c1bc02c78753733b794d645a46cd451b8985547c90922d72c597c03f9e0c461abdbde21db5432e91313ebc62d9e6bd371edd0d49eb5e9')
 validpgpkeys=(
   DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90 # Simon McVittie <smcv@collabora.com>
   9038F70CA72FAC9D10C6327B89AFE307C861D158 # Georges Basile Stavracas Neto (Primary Key) <georges.stavracas@gmail.com>
