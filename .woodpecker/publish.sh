@@ -2,7 +2,11 @@
 set -e
 
 for pkgbuild in packages/*/PKGBUILD; do
-  (cd "$(dirname "$pkgbuild")" && sudo -u builder makepkg -s --noconfirm)
+  dir="$(dirname "$pkgbuild")"
+  if [ -d "$dir/keys/pgp" ]; then
+    sudo -u builder -H gpg --import "$dir"/keys/pgp/*
+  fi
+  (cd "$dir" && sudo -u builder -H makepkg -s --noconfirm)
 done
 
 for pkg in packages/*/*.pkg.tar.zst; do
