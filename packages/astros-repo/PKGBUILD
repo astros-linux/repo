@@ -1,0 +1,11 @@
+pkgname=astros-repo
+pkgver=1
+pkgrel=1
+pkgdesc="Keeps the AstrOS package repository available when it has no other packages"
+arch=(any)
+url="https://code.astros-linux.org/AstrOS/repo"
+license=(0BSD)
+
+package() {
+  :
+}
