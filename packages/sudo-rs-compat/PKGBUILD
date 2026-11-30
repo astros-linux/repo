@@ -1,0 +1,36 @@
+pkgname=sudo-rs-compat
+pkgver=1
+pkgrel=1
+pkgdesc="Makes sudo-rs the system sudo and keeps the original sudo from being installed"
+arch=(any)
+url="https://code.astros-linux.org/AstrOS/repo"
+license=(0BSD)
+depends=(sudo-rs)
+provides=(sudo)
+conflicts=(sudo)
+backup=(etc/pam.d/sudo)
+source=(sudo.pam)
+b2sums=('b9ec888805546db849a244edbf666de2c1781f005ddab00a110a61ad963edee47fc4bbd07ee6c12884ce7cee3ffb54846f4fe23b0f5ec20c1935008079835dd1')
+
+package() {
+  # point the usual names at the -rs suffixed binaries
+  install -d "$pkgdir/usr/bin"
+  ln -s sudo-rs "$pkgdir/usr/bin/sudo"
+  ln -s sudoedit-rs "$pkgdir/usr/bin/sudoedit"
+  ln -s visudo-rs "$pkgdir/usr/bin/visudo"
+
+  # the same with the man pages
+  install -d "$pkgdir"/usr/share/man/man{5,8}
+  ln -s sudoers-rs.5.gz "$pkgdir/usr/share/man/man5/sudoers.5.gz"
+  ln -s sudo-rs.8.gz "$pkgdir/usr/share/man/man8/sudo.8.gz"
+  ln -s sudoedit-rs.8.gz "$pkgdir/usr/share/man/man8/sudoedit.8.gz"
+  ln -s visudo-rs.8.gz "$pkgdir/usr/share/man/man8/visudo.8.gz"
+
+  # provide "sudo" PAM service config
+  install -Dm644 sudo.pam "$pkgdir/etc/pam.d/sudo"
+
+  # drop-in directory for sudoers snippets
+  install -dm750 "$pkgdir/etc/sudoers.d"
+}
+
+# vim:set sw=2 sts=-1 et:
