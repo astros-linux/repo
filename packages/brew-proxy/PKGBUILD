@@ -1,0 +1,40 @@
+# Maintainer: d0s1s
+pkgname=brew-proxy
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="DBus-activated proxy service for a more secure Homebrew setup on Linux"
+arch=(x86_64 aarch64)
+url="https://codeberg.org/HastD/brew-proxy"
+license=('MIT' 'Apache-2.0' 'CC0-1.0')
+depends=(dbus gcc-libs glibc polkit systemd)
+makedepends=(rust meson ninja)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
+b2sums=('fb8cbc1b5b82a9a04b9bc86886ea24d4b22a3af699c8bc0226007f75e1d69a9e89037e858efeef36b81de2cbdb6568716160363f29d53625583ae9116695d519')
+
+prepare() {
+  cd "${srcdir}/${pkgname}"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target host-tuple
+}
+
+build() {
+  cd "${srcdir}/${pkgname}"
+  export RUSTUP_TOOLCHAIN=stable
+  arch-meson . build \
+    -Dselinux=disabled
+  meson compile -C build
+}
+
+check() {
+  cd "${srcdir}/${pkgname}"
+  meson test -C build --print-errorlogs
+}
+
+package() {
+  cd "${srcdir}/${pkgname}"
+  meson install -C build --destdir "${pkgdir}"
+
+  install -Dm644 LICENSES/*.txt -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}
+
+# vim:set sw=2 sts=-1 et:
