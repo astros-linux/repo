@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc="Framebuffer/DRM graphical disk unlocking UI for the initramfs"
 arch=(x86_64 aarch64)
 url="https://gitlab.nura.eco/nura/buffybox"
-license=('GPL-3.0-or-later AND MIT AND Apache-2.0 AND OFL-1.1')
+license=('GPL-3.0-or-later' 'MIT' 'Apache-2.0' 'OFL-1.1')
 depends=(
   glibc
   libdrm
