@@ -1,0 +1,45 @@
+#Maintainer: d0s1s
+pkgname=unl0kr
+pkgver=3.6.0
+pkgrel=1
+pkgdesc="Framebuffer/DRM graphical disk unlocking UI for the initramfs"
+arch=(x86_64 aarch64)
+url="https://gitlab.nura.eco/nura/buffybox"
+license=('GPL-3.0-or-later')
+depends=(
+  glibc
+  libdrm
+  libinih
+  libinput
+  libxkbcommon
+  systemd
+)
+makedepends=(
+  git
+  meson
+  ninja
+)
+backup=('etc/unl0kr.conf')
+source=("buffybox::git+${url}.git#tag=${pkgver}")
+b2sums=('SKIP')
+
+prepare() {
+  cd "${srcdir}/buffybox"
+  git submodule update --init --recursive
+}
+
+build() {
+  cd "${srcdir}/buffybox"
+  arch-meson . build \
+    -Dsystemd=true
+  meson compile -C build \
+    unl0kr/unl0kr \
+    unl0kr/unl0kr-agent
+}
+
+package() {
+  cd "${srcdir}/buffybox"
+  meson install -C build --tags=unl0kr --destdir "${pkgdir}"
+}
+
+# vim:set sw=2 sts=-1 et:
