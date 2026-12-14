@@ -1,0 +1,38 @@
+name: build and publish
+
+on:
+  push:
+    branches: [main]
+    paths: ['packages/**']
+  workflow_dispatch:
+
+jobs:
+  build-publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: arch-latest
+    steps:
+      - name: install tools
+        run: pacman -Syu --noconfirm --needed base-devel sudo git nodejs
+
+      - uses: actions/checkout@v7
+
+      - name: build
+        run: |
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+          chown -R builder .
+          bash .forgejo/workflows/build.sh
+
+      - name: publish
+        env:
+          PACKAGE_TOKEN: ${{ secrets.PACKAGE_TOKEN }}
+        run: |
+          shopt -s nullglob
+          for pkg in packages/*/*.pkg.tar.zst; do
+            [[ $pkg == *-debug-* ]] && continue
+            curl -X PUT \
+              https://code.astros-linux.org/api/packages/AstrOS/arch/repo \
+              --user "astros-packages:$PACKAGE_TOKEN" \
+              --header "Content-Type: application/octet-stream" \
+              --data-binary "@$pkg"
+          done
