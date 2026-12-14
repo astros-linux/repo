@@ -4,7 +4,7 @@ shopt -s nullglob
 
 for pkgbuild in packages/*/PKGBUILD; do
   dir="$(dirname "$pkgbuild")"
-  [[ ${CI_PIPELINE_FILES:-[]} == "[]" || $CI_PIPELINE_FILES == *"\"$dir/"* ]] || continue
+  [[ -n ${BEFORE-} ]] && git diff --quiet "$BEFORE" HEAD -- "$dir" && continue
   if [ -d "$dir/keys/pgp" ]; then
     sudo -u builder -H gpg --import "$dir"/keys/pgp/*
   fi
